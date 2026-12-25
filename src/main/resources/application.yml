@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: finance-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/financedb}
+    username: ${DB_USER:finance}
+    password: ${DB_PASSWORD:finance}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schema is owned by Flyway (db/migration). Set to 'validate' to make Hibernate double-check entities vs schema.
+      ddl-auto: none
+  flyway:
+    enabled: true
+  cache:
+    type: ${CACHE_TYPE:simple}
+    redis:
+      time-to-live: 60s
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-please-32-bytes-min}
+    expiry-minutes: ${JWT_EXPIRY_MINUTES:60}
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_RPM:100}
+    auth-requests-per-minute: ${AUTH_RATE_LIMIT_RPM:10}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    redis:
+      enabled: ${REDIS_HEALTH_ENABLED:false}
